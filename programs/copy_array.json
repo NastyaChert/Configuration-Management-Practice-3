@@ -1,4 +1,4 @@
-﻿[
+[
 {"op": "load_const", "B": 10, "C": 0},
 {"op": "load_const", "B": 200, "C": 1},
 {"op": "write_mem", "B": 1, "C": 0},
