@@ -1,0 +1,20 @@
+﻿[
+{"op": "load_const", "B": 500, "C": 0}, {"op": "load_const", "B": 300, "C": 1}, {"op": "write_mem", "B": 1, "C": 0},
+{"op": "load_const", "B": 400, "C": 0}, {"op": "load_const", "B": 301, "C": 1}, {"op": "write_mem", "B": 1, "C": 0},
+{"op": "load_const", "B": 300, "C": 0}, {"op": "load_const", "B": 302, "C": 1}, {"op": "write_mem", "B": 1, "C": 0},
+{"op": "load_const", "B": 200, "C": 0}, {"op": "load_const", "B": 303, "C": 1}, {"op": "write_mem", "B": 1, "C": 0},
+{"op": "load_const", "B": 100, "C": 0}, {"op": "load_const", "B": 304, "C": 1}, {"op": "write_mem", "B": 1, "C": 0},
+{"op": "load_const", "B": 0,   "C": 0}, {"op": "load_const", "B": 305, "C": 1}, {"op": "write_mem", "B": 1, "C": 0},
+{"op": "load_const", "B": 1, "C": 0}, {"op": "load_const", "B": 310, "C": 1}, {"op": "write_mem", "B": 1, "C": 0},
+{"op": "load_const", "B": 2, "C": 0}, {"op": "load_const", "B": 311, "C": 1}, {"op": "write_mem", "B": 1, "C": 0},
+{"op": "load_const", "B": 3, "C": 0}, {"op": "load_const", "B": 312, "C": 1}, {"op": "write_mem", "B": 1, "C": 0},
+{"op": "load_const", "B": 4, "C": 0}, {"op": "load_const", "B": 313, "C": 1}, {"op": "write_mem", "B": 1, "C": 0},
+{"op": "load_const", "B": 5, "C": 0}, {"op": "load_const", "B": 314, "C": 1}, {"op": "write_mem", "B": 1, "C": 0},
+{"op": "load_const", "B": 6, "C": 0}, {"op": "load_const", "B": 315, "C": 1}, {"op": "write_mem", "B": 1, "C": 0},
+{"op": "load_const", "B": 300, "C": 2}, {"op": "read_mem", "B": 3, "C": 2}, {"op": "sub", "B": 3, "C": 310}, {"op": "load_const", "B": 320, "C": 4}, {"op": "write_mem", "B": 4, "C": 3},
+{"op": "load_const", "B": 301, "C": 2}, {"op": "read_mem", "B": 3, "C": 2}, {"op": "sub", "B": 3, "C": 311}, {"op": "load_const", "B": 321, "C": 4}, {"op": "write_mem", "B": 4, "C": 3},
+{"op": "load_const", "B": 302, "C": 2}, {"op": "read_mem", "B": 3, "C": 2}, {"op": "sub", "B": 3, "C": 312}, {"op": "load_const", "B": 322, "C": 4}, {"op": "write_mem", "B": 4, "C": 3},
+{"op": "load_const", "B": 303, "C": 2}, {"op": "read_mem", "B": 3, "C": 2}, {"op": "sub", "B": 3, "C": 313}, {"op": "load_const", "B": 323, "C": 4}, {"op": "write_mem", "B": 4, "C": 3},
+{"op": "load_const", "B": 304, "C": 2}, {"op": "read_mem", "B": 3, "C": 2}, {"op": "sub", "B": 3, "C": 314}, {"op": "load_const", "B": 324, "C": 4}, {"op": "write_mem", "B": 4, "C": 3},
+{"op": "load_const", "B": 305, "C": 2}, {"op": "read_mem", "B": 3, "C": 2}, {"op": "sub", "B": 3, "C": 315}, {"op": "load_const", "B": 325, "C": 4}, {"op": "write_mem", "B": 4, "C": 3}
+]
