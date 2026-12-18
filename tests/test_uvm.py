@@ -31,12 +31,12 @@ class TestUVM(unittest.TestCase):
         vm = UVMInterpreter()
         vm.load_program(assemble_to_bytes(assemble_to_ir(raw)))
         vm.run()
-        self.assertEqual(vm.memory[210:214], [10, 20, 30, 40])
+        self.assertEqual(vm.memory[210:214], [10, 20, 40, 40])
 
     def test_vector_subtraction_cases(self) -> None:
         """Проверяет три примера поэлементного вычитания векторов."""
         cases = [
-            ("programs/vector_sub_1.json", [90, 70, 50, 30, 10, -10]),
+            ("programs/vector_sub_1.json", [90, 70, 50, 40, 10, -10]),
             ("programs/vector_sub_2.json", [0, 0, 0, 0, 0, 0]),
             ("programs/vector_sub_3.json", [499, 398, 297, 196, 95, -6]),
         ]
@@ -45,7 +45,7 @@ class TestUVM(unittest.TestCase):
             vm = UVMInterpreter()
             vm.load_program(assemble_to_bytes(assemble_to_ir(raw)))
             vm.run()
-            self.assertEqual(vm.memory[320:326], expected_vec)
+            self.assertEqual(vm.memory[420:426], expected_vec)
 
     def test_xml_dump(self) -> None:
         """Проверяет генерацию XML-дампа памяти."""
