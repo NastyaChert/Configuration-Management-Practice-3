@@ -3,16 +3,14 @@
 import argparse
 import json
 from pathlib import Path
-from src.spec import BIT_LAYOUTS, MNEMONICS
+from src.spec import BIT_LAYOUTS, CMD_SIZE, MNEMONICS
 
 
 def parse_instruction(raw_cmd: dict) -> dict:
     """Преобразует словарь команды из JSON во внутреннее представление."""
     op_name = raw_cmd.get("op")
     if op_name not in MNEMONICS:
-        raise ValueError(f"Неизвестная операция: {op_name}")
-
-    opcode = MNEMONICS[op_name]
+        raise ValueError(f"Неизвестная операция: {op_name}") opcode = MNEMONICS[op_name]
     ir_cmd = {"A": opcode}
     for field_name, _, width in BIT_LAYOUTS[opcode]:
         if field_name == "A":
@@ -34,12 +32,28 @@ def assemble_to_ir(source_data: list) -> list:
     return [parse_instruction(item) for item in source_data]
 
 
-def format_ir_test(ir_list: list) -> str:
-    """Форматирует промежуточное представление для режима тестирования."""
+def encode_instruction(ir_cmd: dict) -> bytes:
+    """Кодирует одну команду из промежуточного представления в 5 байт."""
+    opcode = ir_cmd["A"]
+    packed = 0
+    for field_name, offset, width in BIT_LAYOUTS[opcode]:
+        mask = (1 << width) - 1
+        packed |= (ir_cmd[field_name] & mask) << offset
+    return packed.to_bytes(CMD_SIZE, byteorder="little")
+
+
+def assemble_to_bytes(ir_list: list) -> bytes:
+    """Преобразует список команд IR в машинный код."""
+    return b"".join(encode_instruction(cmd) for cmd in ir_list)
+
+
+def format_bytes_test(machine_code: bytes) -> str:
+    """Форматирует машинный код в шестнадцатеричный вид по командам."""
     lines = []
-    for cmd in ir_list:
-        parts = [f"{k}={v}" for k, v in cmd.items()]
-        lines.append(", ".join(parts))
+    for idx in range(0, len(machine_code), CMD_SIZE):
+        chunk = machine_code[idx : idx + CMD_SIZE]
+        hex_str = ", ".join(f"0x{b:02X}" for b in chunk)
+        lines.append(hex_str)
     return "\n".join(lines)
 
 
@@ -55,9 +69,13 @@ def main() -> None:
 
     raw_text = Path(args.source).read_text(encoding="utf-8-sig")
     ir_program = assemble_to_ir(json.loads(raw_text))
+    machine_code = assemble_to_bytes(ir_program)
+
+    Path(args.output).write_bytes(machine_code)
+    print(f"Ассемблировано команд: {len(ir_program)}")
 
     if args.test:
-        print(format_ir_test(ir_program))
+        print(format_bytes_test(machine_code))
 
 
 if __name__ == "__main__":
