@@ -1,4 +1,4 @@
-﻿"""Спецификация команд учебной виртуальной машины (УВМ), вариант 2."""
+"""Спецификация команд учебной виртуальной машины (УВМ), вариант 2."""
 
 CMD_SIZE = 5
 MEM_SIZE = 1024
@@ -15,6 +15,8 @@ MNEMONICS = {
     "write_mem": OP_WRITE_MEM,
     "sub": OP_SUB,
 }
+
+OPCODES = {v: k for k, v in MNEMONICS.items()}
 
 BIT_LAYOUTS = {
     OP_LOAD_CONST: (("A", 0, 4), ("B", 4, 18), ("C", 22, 6)),
